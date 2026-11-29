@@ -214,3 +214,7 @@ The `.mcp.json` file in the project root enables team-wide MCP tool sharing. AI 
 - Improved debugging and error diagnostics
 - Context-aware code suggestions
 - Live application state querying
+
+## Hermes visual standard
+
+The owner-supplied root `DESIGN.md` is authoritative for all Hermes-specific screens: OAuth, sign-in, chat, settings, approvals, errors and mobile UI. Keep the original reference intact. Use the pure-black canvas, neutral surface steps, single #0075ff primary-action accent, Inter (or the listed fallback), and exact radius/spacing tokens. Never ship default unstyled HTML or introduce new decorative colors. Keep auth behavior and private owner access unchanged; test mobile and desktop views.
