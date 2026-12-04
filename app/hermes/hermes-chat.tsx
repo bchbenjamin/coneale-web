@@ -29,7 +29,7 @@ function OwnerSidebar({ onNewChat, busy }: { onNewChat: () => void; busy: boolea
     <Sidebar side="left" variant="sidebar" collapsible="offcanvas">
       <SidebarHeader className="flex flex-row items-center justify-between">
         <span className="flex items-center gap-2 px-2 py-3 text-sm font-semibold">
-          <IconLogo className="size-5" /> Hermes
+          <IconLogo className="size-5" /> Coneale
         </span>
         <SidebarTrigger />
       </SidebarHeader>
@@ -124,7 +124,7 @@ function OwnerChat() {
       })
       if (!response.ok || !response.body) {
         const failure = await response.json().catch(() => null)
-        throw new Error(typeof failure?.error === 'string' ? failure.error : `Hermes request failed (${response.status})`)
+        throw new Error(typeof failure?.error === 'string' ? failure.error : `Coneale request failed (${response.status})`)
       }
       setStatus('streaming')
       await readHermesStream(response.body, delta => setMessages(previous =>
@@ -136,8 +136,8 @@ function OwnerChat() {
     } catch (err) {
       setStatus('error')
       setError(controller.signal.aborted
-        ? 'Response disconnected. Backend execution may still be running; check Hermes before retrying.'
-        : `${err instanceof Error ? err.message : 'Request failed'}. Check Hermes before retrying an action.`)
+        ? 'Response disconnected. Backend execution may still be running; check Coneale before retrying.'
+        : `${err instanceof Error ? err.message : 'Request failed'}. Check Coneale before retrying an action.`)
     } finally {
       activeRequest.current = null
       inFlight.current = false
@@ -161,7 +161,7 @@ function OwnerChat() {
               method: 'POST', headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ method: 'logout' })
             })
-            if (r.ok) window.location.replace('/hermes/login')
+            if (r.ok) window.location.replace('/coneale/login')
             else setError('Logout failed; retry.')
           } catch { setError('Logout failed; retry.') }
         }} />

@@ -65,10 +65,10 @@ describe('HomeLink', () => {
   test('resets the active chat from the sidebar logo too', () => {
     const reset = vi.fn((event: Event) => event.preventDefault())
     window.addEventListener(SHORTCUT_EVENTS.newChat, reset, { once: true })
-    render(<HomeLink>Hermes</HomeLink>)
+    render(<HomeLink>Coneale</HomeLink>)
 
     const navigate = fireEvent.click(
-      screen.getByRole('link', { name: 'Hermes' })
+      screen.getByRole('link', { name: 'Coneale' })
     )
 
     expect(reset).toHaveBeenCalledOnce()

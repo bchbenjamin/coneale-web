@@ -1,6 +1,13 @@
 <div align="center">
 
-# Morphic
+# Coneale Web
+
+The owner's Coneale web interface (Cognitive Orchestration Network for
+Execution, Automation, Learning and Expansion) is built on the open-source
+[Morphic](https://github.com/miurla/morphic) project. Upstream attribution,
+license and reusable Morphic research features are preserved. Coneale's private
+personal-agent interface currently keeps `/hermes` as a compatibility route;
+its backend and login remain owner-authenticated and server-side.
 
 An AI-powered search engine with a generative UI.
 

@@ -13,7 +13,7 @@ export async function GET(req: NextRequest) {
   if (!origin || req.nextUrl.origin !== origin)
     return new NextResponse('Forbidden', { status: 403 })
   const res = NextResponse.redirect(
-    new URL('/hermes/login?error=google', origin)
+    new URL('/coneale/login?error=google', origin)
   )
   res.cookies.set(GOOGLE_STATE, '', {
     httpOnly: true,
@@ -42,7 +42,7 @@ export async function GET(req: NextRequest) {
       ),
       token = await createGoogleOwnerSession(subject)
     if (!token) return res
-    res.headers.set('location', new URL('/hermes', origin).toString())
+    res.headers.set('location', new URL('/coneale', origin).toString())
     res.cookies.set(OWNER_COOKIE, token, {
       httpOnly: true,
       secure: true,

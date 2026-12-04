@@ -10,6 +10,6 @@ export default async function HermesPage() {
   const valid = await checkOwnerSession(
     (await cookies()).get(OWNER_COOKIE)?.value
   ).catch(() => false)
-  if (!valid) redirect('/hermes/login')
+  if (!valid) redirect('/coneale/login')
   return <HermesChat />
 }

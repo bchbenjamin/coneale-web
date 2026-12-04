@@ -26,10 +26,10 @@ export function AuthModal({ open, onOpenChange }: AuthModalProps) {
             <IconLogo className="size-14" />
           </div>
           <DialogTitle className="text-xl font-semibold">
-            Continue with Hermes
+            Continue with Coneale
           </DialogTitle>
           <DialogDescription className="text-muted-foreground">
-            To use Hermes, sign in to your account or create a new one.
+            To use Coneale, sign in to your account or create a new one.
           </DialogDescription>
         </DialogHeader>
         <div className="mt-6 space-y-3">
