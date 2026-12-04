@@ -90,7 +90,7 @@ function getSearchModeSnapshot(): SearchMode {
 }
 
 interface ChatPanelProps {
-  /** Hermes owns inference and tools; keep the original composer but omit unsupported controls. */
+  /** The Coneale personal agent owns inference and tools; retain the upstream composer. */
   hermesMode?: boolean
   disabled?: boolean
   isHistoryPending?: boolean
@@ -928,7 +928,7 @@ export function ChatPanel({
               {hermesMode ? (
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-input bg-background px-3 py-1.5 text-xs font-medium">
                   <span className="size-2 rounded-full bg-orange-500" aria-hidden />
-                  Hermes
+                  Coneale
                 </span>
               ) : (
                 <SearchModeSelector

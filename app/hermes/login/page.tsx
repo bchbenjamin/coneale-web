@@ -9,15 +9,15 @@ export default function OwnerLogin() {
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get('error') === 'google') {
       setError('Google sign-in failed or this account is not authorized. Try again or use another login method.')
-      window.history.replaceState(null, '', '/hermes/login')
+      window.history.replaceState(null, '', '/coneale/login')
     }
   }, [])
   return (
     <main className="min-h-dvh w-full bg-black px-4 py-10 text-[#999999] sm:px-6 sm:py-16" style={{ fontFamily: 'Inter, Geist, system-ui, sans-serif', colorScheme: 'dark' }}>
       <div className="mx-auto w-full max-w-[472px]">
-      <div className="mb-8 flex items-center gap-3 text-xl font-medium text-white"><span aria-hidden="true" className="grid size-8 place-items-center rounded-[10px] border border-[#e5e7eb]/15 text-lg">H</span> Hermes</div>
+      <div className="mb-8 flex items-center gap-3 text-xl font-medium text-white"><span aria-hidden="true" className="grid size-8 place-items-center rounded-[10px] border border-[#e5e7eb]/15 text-lg">C</span> Coneale</div>
       <p className="mb-3 text-xs uppercase tracking-wider">Private identity</p>
-      <h1 className="mb-4 text-[40px] leading-[1.15] font-bold tracking-[-1.9px] text-white">Sign in to Hermes<span className="block text-[#999999]">Your private identity.</span></h1>
+      <h1 className="mb-4 text-[40px] leading-[1.15] font-bold tracking-[-1.9px] text-white">Sign in to Coneale<span className="block text-[#999999]">Your private identity.</span></h1>
       <p className="mb-6 text-sm">Private owner access</p>
       <div className="rounded-[16px] border border-[#e5e7eb]/15 bg-[#212121] p-5">
       <a
@@ -62,7 +62,7 @@ export default function OwnerLogin() {
               const result = await r.json()
               throw new Error(result.error || 'Sign in failed')
             }
-            window.location.replace('/hermes')
+            window.location.replace('/coneale')
           } catch (e) {
             setError(e instanceof Error ? e.message : 'Sign in failed')
           } finally {
@@ -110,7 +110,7 @@ export default function OwnerLogin() {
         </button>
       </form>
       </div>
-      <p className="mt-6 text-xs">Private owner access · Credentials stay with Hermes.</p>
+      <p className="mt-6 text-xs">Private owner access · Credentials stay with Coneale.</p>
       </div>
     </main>
   )

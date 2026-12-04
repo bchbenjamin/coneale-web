@@ -37,12 +37,18 @@ const fontSans = FontSans({
   variable: '--font-sans'
 })
 
-const title = 'Hermes'
+const title = 'Coneale'
 const description =
-  'Private personal AI, connected to your own devices and context.'
+  'Cognitive Orchestration Network for Execution, Automation, Learning and Expansion.'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://hermes.bchbenjamin.in'),
+  // Keep the established hostname as a compatibility fallback until the
+  // Coneale hostname is attached to the Vercel project.
+  metadataBase: new URL(
+    process.env.CONEALE_WEB_ORIGIN ??
+      process.env.HERMES_WEB_ORIGIN ??
+      'https://hermes.bchbenjamin.in'
+  ),
   title,
   description,
   openGraph: {

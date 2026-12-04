@@ -7,7 +7,7 @@ import { getModelSelectorData } from '@/lib/model-selector/get-model-selector-da
 import { Chat } from '@/components/chat'
 
 export default async function Page() {
-  if (process.env.HERMES_CHAT_ENABLED === 'true') redirect('/hermes')
+  if (process.env.HERMES_CHAT_ENABLED === 'true') redirect('/coneale')
   const userId = await getCurrentUserId()
   const isCloudDeployment = process.env.MORPHIC_CLOUD_DEPLOYMENT === 'true'
   const libraryAvailable = !isAnonymousMode()
